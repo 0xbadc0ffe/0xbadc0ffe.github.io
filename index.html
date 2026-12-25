@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michele Viscione | NeuroAI &amp; Learning Theory</title>
+  <meta
+    name="description"
+    content="Personal academic website of Michele Viscione, PhD student in NeuroAI at ETH Zurich & UZH (Grewe Lab, Institute of Neuroinformatics). Research on learning theory, reasoning, generalization, and complex systems."
+  />
+  <meta property="og:title" content="Michele Viscione | NeuroAI &amp; Learning Theory" />
+  <meta
+    property="og:description"
+    content="ETH Zurich doctoral student in NeuroAI working at the intersection of AI, neuroscience, learning theory, and complex systems."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+
+  <!-- Apply saved theme before first paint (Dark is always the default) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mv-theme');
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
+  <!-- Refined Academic Typography (with high-craft offline system fallbacks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Persistent Interactive Conway's Game of Life Background -->
+  <canvas id="life-canvas" aria-hidden="true"></canvas>
+  <div class="bg-veil" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" data-page="home" aria-label="Michele Viscione — Home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="10" y="2" width="5" height="5" rx="1.2" fill="var(--warm)" />
+          <rect x="16" y="8" width="5" height="5" rx="1.2" fill="var(--accent)" />
+          <rect x="4" y="14" width="5" height="5" rx="1.2" fill="var(--accent)" />
+          <rect x="10" y="14" width="5" height="5" rx="1.2" fill="var(--accent)" />
+          <rect x="16" y="14" width="5" height="5" rx="1.2" fill="var(--accent)" />
+        </svg>
+        <span>Michele Viscione</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#home" class="nav-link is-active" data-page="home" aria-current="page">Home</a>
+          <a href="#about" class="nav-link" data-page="about">About</a>
+          <a href="#research" class="nav-link" data-page="research">Research</a>
+          <a href="#blog" class="nav-link" data-page="blog">Blog</a>
+        </nav>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to light theme"
+          title="Switch to light theme"
+        >
+          <!-- Sun icon (shown in Dark mode to switch to Light) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <!-- Moon icon (shown in Light mode to switch to Dark) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4 Main Subpage Views (Conway's Life persists seamlessly across transitions) -->
+  <main class="site-main" id="main-content">
+    <div id="page-home" class="page-view is-active" role="region" aria-label="Home"></div>
+    <div id="page-about" class="page-view" role="region" aria-label="About"></div>
+    <div id="page-research" class="page-view" role="region" aria-label="Research"></div>
+    <div id="page-blog" class="page-view" role="region" aria-label="Blog"></div>
+  </main>
+
+  <!-- Minimalist Footer + Discreet Conway's Game of Life Controls -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span>© <span id="footer-year">2026</span> Michele Viscione</span>
+        <div class="footer-icons" id="footer-icons" aria-label="Social links"></div>
+      </div>
+
+      <div class="life-hud" aria-label="Conway's Game of Life controls">
+        <span class="life-gen" id="life-gen">gen 0000</span>
+        <button type="button" id="life-pause" class="life-hud-btn" title="Pause Conway's Game of Life" aria-label="Pause Game of Life"></button>
+        <button type="button" id="life-seed" class="life-hud-btn" title="Spawn new life patterns" aria-label="Spawn new life patterns">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14" />
+            <path d="M5 12h14" />
+          </svg>
+        </button>
+        <button type="button" id="life-clear" class="life-hud-btn" title="Clear grid" aria-label="Clear grid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18" />
+            <path d="M8 6V4h8v2" />
+            <path d="M6 6l1 14h10l1-14" />
+          </svg>
+        </button>
+        <button type="button" id="life-vis" class="life-hud-btn" title="Background: vivid (click to dim)" aria-label="Toggle background visibility">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Zero-build vanilla scripts (compatible with GitHub Pages & local file:// opening) -->
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/life.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</body>
+</html>
