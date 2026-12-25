@@ -29,6 +29,12 @@ window.SITE_DATA = {
         external: false,
       },
       {
+        id: 'scholar',
+        label: 'Google Scholar',
+        href: 'https://scholar.google.com/citations?view_op=list_works&hl=it&user=z9TxNXUAAAAJ',
+        external: true,
+      },
+      {
         id: 'linkedin',
         label: 'LinkedIn',
         href: 'https://www.linkedin.com/in/michele-viscione-a766a3216/',

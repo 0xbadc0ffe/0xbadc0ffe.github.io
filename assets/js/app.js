@@ -18,6 +18,8 @@
   const ICONS = {
     email:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>',
+    scholar:
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>',
     linkedin:
       '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.45 12.69C20.45 9.46 18.73 8.15 16.44 8.15C14.59 8.15 13.76 9.17 13.3 9.88V8.5H9.92C9.97 9.42 9.92 19.5 9.92 19.5H13.3V13.36C13.3 13.03 13.32 12.7 13.42 12.46C13.69 11.8 14.3 11.12 15.32 11.12C16.66 11.12 17.2 12.14 17.2 13.64V19.5H20.58L20.45 12.69Z"/></svg>',
     github:
@@ -452,6 +454,9 @@
       <section class="section-block">
         <div class="section-heading-row">
           <h2 class="section-title">Publications</h2>
+          <a href="${escapeHtml(p.socials.find((s) => s.id === 'scholar').href)}" target="_blank" rel="noopener noreferrer" class="section-link">
+            Google Scholar ↗
+          </a>
         </div>
         <div class="papers-list">
           ${paperCards}
